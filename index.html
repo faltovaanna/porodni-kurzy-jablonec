@@ -470,11 +470,34 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
   .flowers::after{content:"";position:fixed;inset:0;z-index:-2;background:url(assets/kvetiny-dlazdice.jpg) center top/1500px auto repeat}
   .flowers::before{background:rgba(8,14,10,.2)}
 }
+
+/* klidnější vzhled (kolo 1) */
+.term-card:hover,.price-card:hover,.why-card:hover,a.contact-card:hover,.btn-primary:hover{transform:none}
+.reveal{transform:none;transition:opacity .7s ease}
+.split,.insurance-note,.inner section>.container{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,18,13,.74)}
+.card-hero,.next-course,.google-badge,.photo-frame,.map-frame,.facts-grid,.cta,.logo,nav.menu{box-shadow:none}
+.next-course{box-shadow:0 0 0 3px var(--sun)}
+.term-card.featured,.price-card.featured,details[open]{box-shadow:none;outline:3px solid var(--sun);outline-offset:-3px}
+.eyebrow{font-size:14.5px;letter-spacing:.02em;text-transform:none;font-weight:600}
+.facts{padding-top:44px}
+.facts-grid{background:none;border-radius:0;padding:26px 0;border-top:1px solid rgba(246,241,228,.28);border-bottom:1px solid rgba(246,241,228,.28)}
+.facts b{color:var(--cream);font-size:38px}
+.facts span{font-size:14px;opacity:.8}
+.rev-card:nth-child(even){margin-top:34px}
+.term-card .t-meta span::before,.contact-card span.x::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun);flex:none;margin-top:1px}
+.term-card .t-meta span{gap:11px}
+.contact-card .ic svg{width:22px;height:22px;fill:none;stroke:var(--sun2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:981px){
+  .why-grid{grid-template-columns:repeat(6,1fr)}
+  .why-card:nth-child(1){grid-column:span 4}.why-card:nth-child(2){grid-column:span 2}
+  .why-card:nth-child(3){grid-column:span 2}.why-card:nth-child(4){grid-column:span 4}
+  .why-card{border-radius:34px 34px 34px 8px}.why-card:nth-child(even){border-radius:34px 8px 34px 34px}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">🌿 Kurz v únoru je obsazený<span class="tb-x"> · <a href="en.html" class="tb-lang" hreflang="en" lang="en">🇬🇧 English version</a></span></div>
+<div class="topbar">Kurz v únoru je obsazený<span class="tb-x"> · <a href="en.html" class="tb-lang" hreflang="en" lang="en">🇬🇧 English version</a></span></div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -508,7 +531,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
         </div>
     <a href="en.html" class="lang-banner" hreflang="en" lang="en"><span class="lb-flag">🇬🇧</span><span><b>English-speaking? This website is also available in English.</b><small>Read in English · private classes &amp; consultations in English →</small></span></a>
     <div class="trust-row">
-          <a href="#pojistovny" class="trust-pill">💳 Až 100 % ceny zpět od pojišťovny <span aria-hidden="true">↓</span></a>
+          <a href="#pojistovny" class="trust-pill">Až 100 % ceny zpět od pojišťovny <span aria-hidden="true">↓</span></a>
         </div>
   </div>
   <div class="next-course">
@@ -626,9 +649,9 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
         <div class="flag">Nejbližší termín</div>
         <div class="t-date">So 13. února 2027</div>
         <div class="t-meta">
-          <span>🕓 9:00–13:00</span>
-          <span>📍 Jiná Huť, Jablonec n. N.</span>
-          <span>👩‍🍼 Vede Anna &amp; Kateřina</span>
+          <span>9:00–13:00</span>
+          <span>Jiná Huť, Jablonec n. N.</span>
+          <span>Vede Anna &amp; Kateřina</span>
         </div>
         <div class="spots low">Obsazeno · lze jako náhradník</div>
         <a href="#kontakt" data-zajem="Náhradník na kurz 13. 2. 2027" class="btn btn-primary">Rezervovat jako náhradník</a>
@@ -636,9 +659,9 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
       <div class="term-card reveal">
         <div class="t-date">Březen 2027</div>
         <div class="t-meta">
-          <span>🕓 Termín zveřejníme v prosinci/lednu</span>
-          <span>📍 Jiná Huť, Jablonec n. N.</span>
-          <span>👩‍🍼 Vede Anna &amp; Kateřina</span>
+          <span>Termín zveřejníme v prosinci/lednu</span>
+          <span>Jiná Huť, Jablonec n. N.</span>
+          <span>Vede Anna &amp; Kateřina</span>
         </div>
         <div class="spots soon">Připravujeme</div>
         <a href="#kontakt" data-zajem="Další termín kurzu (dejte mi vědět, až bude vypsaný)" class="btn btn-light">Dejte mi vědět</a>
@@ -646,9 +669,9 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
       <div class="term-card reveal">
         <div class="t-date">Termín na míru</div>
         <div class="t-meta">
-          <span>🕓 Podle vašich možností</span>
-          <span>📍 U vás doma</span>
-          <span>👩‍🍼 Individuální kurz jen pro vás</span>
+          <span>Podle vašich možností</span>
+          <span>U vás doma</span>
+          <span>Individuální kurz jen pro vás</span>
         </div>
         <div class="spots">Kdykoliv po domluvě</div>
         <a href="#kontakt" data-zajem="Individuální příprava" class="btn btn-light">Zjistit více</a>
@@ -739,7 +762,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     </div>
     <div class="insurance-note reveal" id="pojistovny" style="display:block;scroll-margin-top:90px">
       <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px">
-        <div class="big">💳 Až 100 % ceny zpět od pojišťovny</div>
+        <div class="big">Až 100 % ceny zpět od pojišťovny</div>
         <p style="margin:0">Jsme registrované porodní asistentky — náš kurz splňuje podmínky těhotenských programů pojišťoven pro rok 2026.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
@@ -986,15 +1009,15 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     <div class="kontakt-grid">
       <div class="contact-cards">
         <a href="tel:+420774170365" class="contact-card reveal">
-          <div class="ic">📞</div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
           <div><b>+420 774 170 365</b><span>Anna Faltová</span></div>
         </a>
         <a href="tel:+420603901917" class="contact-card reveal">
-          <div class="ic">📞</div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
           <div><b>+420 603 901 917</b><span>Kateřina Hůlková</span></div>
         </a>
         <a href="mailto:porodnikurzy.jablonec@gmail.com" class="contact-card reveal">
-          <div class="ic">✉️</div>
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
           <div><b>porodnikurzy.jablonec@gmail.com</b><span>Napište nám kdykoliv</span></div>
         </a>
         <div class="contact-card reveal" style="cursor:default">
@@ -1065,7 +1088,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     </div>
     <div class="footer-bottom">
       <div>© 2026 Předporodní kurzy Jablonec &amp; Liberec · Bc. Anna Faltová &amp; Bc. Kateřina Hůlková</div>
-      <div>Vytvořeno s láskou pod Jizerkami 🌿</div>
+      <div>Vytvořeno s láskou pod Jizerkami</div>
     </div>
   </div>
 </footer>

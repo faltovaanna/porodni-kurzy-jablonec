@@ -373,10 +373,33 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
   .flowers::after{content:"";position:fixed;inset:0;z-index:-2;background:url(assets/kvetiny-dlazdice.jpg) center top/1500px auto repeat}
   .flowers::before{background:rgba(8,14,10,.2)}
 }
+
+/* klidnější vzhled (kolo 1) */
+.term-card:hover,.price-card:hover,.why-card:hover,a.contact-card:hover,.btn-primary:hover{transform:none}
+.reveal{transform:none;transition:opacity .7s ease}
+.split,.insurance-note,.inner section>.container{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,18,13,.74)}
+.card-hero,.next-course,.google-badge,.photo-frame,.map-frame,.facts-grid,.cta,.logo,nav.menu{box-shadow:none}
+.next-course{box-shadow:0 0 0 3px var(--sun)}
+.term-card.featured,.price-card.featured,details[open]{box-shadow:none;outline:3px solid var(--sun);outline-offset:-3px}
+.eyebrow{font-size:14.5px;letter-spacing:.02em;text-transform:none;font-weight:600}
+.facts{padding-top:44px}
+.facts-grid{background:none;border-radius:0;padding:26px 0;border-top:1px solid rgba(246,241,228,.28);border-bottom:1px solid rgba(246,241,228,.28)}
+.facts b{color:var(--cream);font-size:38px}
+.facts span{font-size:14px;opacity:.8}
+.rev-card:nth-child(even){margin-top:34px}
+.term-card .t-meta span::before,.contact-card span.x::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sun);flex:none;margin-top:1px}
+.term-card .t-meta span{gap:11px}
+.contact-card .ic svg{width:22px;height:22px;fill:none;stroke:var(--sun2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:981px){
+  .why-grid{grid-template-columns:repeat(6,1fr)}
+  .why-card:nth-child(1){grid-column:span 4}.why-card:nth-child(2){grid-column:span 2}
+  .why-card:nth-child(3){grid-column:span 2}.why-card:nth-child(4){grid-column:span 4}
+  .why-card{border-radius:34px 34px 34px 8px}.why-card:nth-child(even){border-radius:34px 8px 34px 34px}
+}
 </style>
 </head>
 <body>
-<div class="topbar">🌿 Nejbližší kurz · Next class: <b>13. 2. 2027</b> (obsazeno · fully booked)<span class="tb-x"> · <a href="index.html#kontakt">Náhradník · Waitlist →</a></span></div>
+<div class="topbar">Nejbližší kurz · Next class: <b>13. 2. 2027</b> (obsazeno · fully booked)<span class="tb-x"> · <a href="index.html#kontakt">Náhradník · Waitlist →</a></span></div>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="logo nojs" id="logo"><div><span class="l1">Předporodní kurzy</span><small class="l2">Jablonec &amp; Liberec</small></div><svg class="flower" viewBox="-30 -30 60 60" aria-hidden="true">
@@ -610,7 +633,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     </div>
     <div class="footer-bottom">
       <div>© 2026 Předporodní kurzy Jablonec &amp; Liberec · Bc. Anna Faltová &amp; Bc. Kateřina Hůlková</div>
-      <div>Vytvořeno s láskou pod Jizerkami 🌿</div>
+      <div>Vytvořeno s láskou pod Jizerkami</div>
     </div>
   </div>
 </footer>
