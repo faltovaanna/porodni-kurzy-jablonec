@@ -63,6 +63,24 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Skupinový předporodní kurz — Jablonec nad Nisou",
+  "startDate": "2027-03-06T09:00+01:00",
+  "endDate": "2027-03-06T13:00+01:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "Jiná Huť",
+    "address": { "@type": "PostalAddress", "streetAddress": "Lovecká 561/14", "addressLocality": "Jablonec nad Nisou", "postalCode": "466 01", "addressCountry": "CZ" }
+  },
+  "organizer": { "@type": "Organization", "name": "Předporodní kurzy Jablonec", "url": "https://www.porodnikurzyjablonec.cz/" },
+  "offers": { "@type": "Offer", "price": "2300", "priceCurrency": "CZK", "availability": "https://schema.org/InStock", "url": "https://www.porodnikurzyjablonec.cz/#terminy" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -497,7 +515,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
 </head>
 <body>
 
-<div class="topbar">Kurz v únoru je obsazený<span class="tb-x"> · <a href="en.html" class="tb-lang" hreflang="en" lang="en">🇬🇧 English version</a></span></div>
+<div class="topbar">Kurz v únoru je obsazený · <a href="#terminy">Volný termín 6. března →</a><span class="tb-x"> · <a href="en.html" class="tb-lang" hreflang="en" lang="en">🇬🇧 English version</a></span></div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -656,15 +674,16 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
         <div class="spots low">Obsazeno · lze jako náhradník</div>
         <a href="#kontakt" data-zajem="Náhradník na kurz 13. 2. 2027" class="btn btn-primary">Rezervovat jako náhradník</a>
       </div>
-      <div class="term-card reveal">
-        <div class="t-date">Březen 2027</div>
+      <div class="term-card featured reveal">
+        <div class="flag">Volný termín</div>
+        <div class="t-date">So 6. března 2027</div>
         <div class="t-meta">
-          <span>Termín zveřejníme v prosinci/lednu</span>
+          <span>9:00–13:00</span>
           <span>Jiná Huť, Jablonec n. N.</span>
           <span>Vede Anna &amp; Kateřina</span>
         </div>
-        <div class="spots soon">Připravujeme</div>
-        <a href="#kontakt" data-zajem="Další termín kurzu (dejte mi vědět, až bude vypsaný)" class="btn btn-light">Dejte mi vědět</a>
+        <div class="spots">Volná místa</div>
+        <a href="https://jinahut.reenio.cz/cs/terms/2027-03-06;viewMode=day" target="_blank" rel="noopener" class="btn btn-primary">Rezervovat místo</a>
       </div>
       <div class="term-card reveal">
         <div class="t-date">Termín na míru</div>
