@@ -291,6 +291,10 @@ nav.menu .nav-lang{background:rgba(31,90,67,.1)}
 .photo-frame{border-radius:34px;overflow:hidden;box-shadow:0 20px 50px -25px rgba(0,0,0,.7)}
 .photo-frame img{filter:grayscale(1) sepia(.14);width:100%;height:100%;object-fit:cover}
 .photo-stack{position:relative}
+.photo-credit{margin:10px 6px 0;font-size:12px;color:var(--ink-soft);text-align:left}
+.photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.photo-credit a:hover{color:var(--sun2)}
+
 .photo-stack .photo-frame{aspect-ratio:4/5}
 .photo-badge{position:absolute;right:-14px;top:-18px;background:var(--sun);color:#1a1a10;border-radius:50%;width:116px;height:116px;display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-style:italic;font-size:15px;line-height:1.25;transform:rotate(8deg);padding:10px}
 .curriculum{margin-top:20px}
@@ -514,6 +518,32 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
   .why-card:nth-child(3){grid-column:span 2}.why-card:nth-child(4){grid-column:span 4}
   .why-card{border-radius:34px 34px 34px 8px}.why-card:nth-child(even){border-radius:34px 8px 34px 34px}
 }
+/* kontakt: formulář | kontakty | mapa vedle sebe */
+.kontakt-grid{grid-template-columns:1fr 1.1fr 1fr;gap:22px;align-items:stretch;margin-top:30px}
+.kontakt-grid .contact-form{max-width:none;margin:0}
+.kontakt-grid .contact-cards{gap:12px}
+.kontakt-grid .contact-card{flex:1;padding:14px 18px;gap:14px;border-radius:26px}
+.kontakt-grid .contact-card .ic{width:42px;height:42px}
+.kontakt-grid .contact-card b{font-size:14px;overflow-wrap:anywhere}
+.kontakt-grid .map-frame{min-height:460px}
+@media(max-width:1100px){.kontakt-grid{grid-template-columns:1fr 1fr}.kontakt-grid .contact-form{grid-column:1/-1;max-width:680px;width:100%;margin:0 auto}}
+@media(max-width:980px){.kontakt-grid{grid-template-columns:1fr;gap:34px;margin-top:30px}
+.kontakt-grid .contact-form{max-width:680px;width:100%;margin:0 auto}
+.kontakt-grid .contact-cards{gap:14px}
+.kontakt-grid .contact-card{flex:none;padding:20px 24px;gap:18px;border-radius:28px}
+.kontakt-grid .contact-card .ic{width:48px;height:48px}
+.kontakt-grid .contact-card b{font-size:16px}
+.kontakt-grid .map-frame{min-height:420px}}
+@media(max-width:480px){.kontakt-grid .contact-card{padding:16px 18px;gap:14px}.kontakt-grid .contact-card .ic{width:42px;height:42px}.kontakt-grid .contact-card b{font-size:14px}}
+
+/* galerie atmosféry */
+.atmos{margin-top:80px}
+.atmos .eyebrow{margin-bottom:6px;text-align:left}
+.atmos h3{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3vw,38px);margin:0 0 26px;color:var(--cream);text-align:left}
+.atmos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.atmos-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:0;display:block}
+.atmos .photo-credit{margin:14px 0 0}
+@media(max-width:980px){.atmos-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch}.atmos-grid img{flex:0 0 70%;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -612,6 +642,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     <div class="split">
       <div class="photo-stack reveal">
         <div class="photo-frame"><img src="assets/foto-kurz.jpg" alt="A midwife demonstrating birth on a baby doll and pelvis model during the class, with a mother watching in the background" style="filter:none;object-position:50% 0%"></div>
+        <div class="photo-credit">Photo: <a href="https://www.instagram.com/pav_m_photo/" target="_blank" rel="noopener">Pavlína M. Veselý</a></div>
         <div class="photo-badge">4 hours packed with information</div>
       </div>
       <div>
@@ -1001,6 +1032,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     <h2>Get in touch</h2>
     <p class="lead">We usually reply within 24 hours. If we do not pick up the phone, send a text message and we will call you back. You can write to us in English.</p>
     <p style="font-size:13.5px;color:var(--ink-soft);max-width:640px;margin-bottom:8px">By submitting the form I confirm that I have read the <a href="privacy-policy.html" style="color:var(--clay-dark);text-decoration:underline">privacy policy (in Czech)</a> and agree to it.</p>
+    <div class="kontakt-grid">
     <div class="contact-form reveal">
       <form id="kontakt-form">
         <input type="checkbox" name="botcheck" class="hidden" style="display:none">
@@ -1035,7 +1067,6 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
         <p id="kontakt-form-result" class="cf-result"></p>
       </form>
     </div>
-    <div class="kontakt-grid">
       <div class="contact-cards">
         <a href="tel:+420774170365" class="contact-card reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
@@ -1050,7 +1081,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
           <div><b>porodnikurzy.jablonec@gmail.com</b><span>Write to us any time</span></div>
         </a>
         <div class="contact-card reveal" style="cursor:default">
-          <div class="ic">📍</div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <div><b>Jiná Huť — Lovecká 561/14</b><span>466 01 Jablonec nad Nisou, Czech Republic</span></div>
         </div>
         <a href="https://www.instagram.com/porodnikurzy.jablonec/" target="_blank" rel="noopener" class="contact-card reveal">
@@ -1065,6 +1096,21 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
       <div class="map-frame reveal">
         <iframe src="https://maps.google.com/maps?q=Loveck%C3%A1%20561%2F14%2C%20Jablonec%20nad%20Nisou&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Map — Jiná Huť, Lovecká 561/14, Jablonec nad Nisou"></iframe>
       </div>
+    </div>
+    <div class="atmos reveal">
+      <div class="eyebrow">Course atmosphere</div>
+      <h3>What our classes look like</h3>
+      <div class="atmos-grid">
+        <img src="assets/atmosfera-1.jpg" alt="A midwife explaining the stages of labour on the projector screen" style="object-position:50% 45%" loading="lazy">
+        <img src="assets/atmosfera-2.jpg" alt="A pregnant mother trying out a belly wrap at the class while her partner smiles" style="object-position:50% 30%" loading="lazy">
+        <img src="assets/atmosfera-3.jpg" alt="Samples and materials for expecting parents with the course booklet" style="object-position:74% 50%" loading="lazy">
+        <img src="assets/atmosfera-4.jpg" alt="A pregnant woman relaxing with her hands on her belly during the class" style="object-position:50% 50%" loading="lazy">
+        <img src="assets/atmosfera-5.jpg" alt="A mother reading the booklet about when to go to the maternity hospital" style="object-position:50% 40%" loading="lazy">
+        <img src="assets/atmosfera-6.jpg" alt="Refreshments at the class: sandwiches, pastries, tea and water" style="object-position:72% 50%" loading="lazy">
+        <img src="assets/atmosfera-7.jpg" alt="A midwife showing a labour position on a birth ball" style="object-position:50% 50%" loading="lazy">
+        <img src="assets/atmosfera-8.jpg" alt="A pregnant mother during the break with a plate and a cup of tea" style="object-position:50% 35%" loading="lazy">
+      </div>
+      <div class="photo-credit">Photo: <a href="https://www.instagram.com/pav_m_photo/" target="_blank" rel="noopener">Pavlína M. Veselý</a></div>
     </div>
   </div>
 </section>
