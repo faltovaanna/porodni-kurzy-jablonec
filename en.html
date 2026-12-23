@@ -544,6 +544,13 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
 .atmos-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:0;display:block}
 .atmos .photo-credit{margin:14px 0 0}
 @media(max-width:980px){.atmos-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;-webkit-overflow-scrolling:touch}.atmos-grid img{flex:0 0 70%;scroll-snap-align:start}}
+.atmos-wrap{position:relative}
+.atmos-arrow{display:none}
+@media(max-width:980px){
+.atmos-arrow{display:grid;place-items:center;position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:var(--sun);color:#1a1a10;font-size:20px;line-height:1;cursor:pointer;opacity:.95;transition:opacity .3s;animation:atmosNudge 1.6s ease-in-out infinite}
+.atmos-arrow.gone{opacity:0;pointer-events:none;animation:none}}
+@keyframes atmosNudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.atmos-arrow{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1100,6 +1107,7 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
     <div class="atmos reveal">
       <div class="eyebrow">Course atmosphere</div>
       <h3>What our classes look like</h3>
+      <div class="atmos-wrap">
       <div class="atmos-grid">
         <img src="assets/atmosfera-1.jpg" alt="A midwife explaining the stages of labour on the projector screen" style="object-position:50% 45%" loading="lazy">
         <img src="assets/atmosfera-2.jpg" alt="A pregnant mother trying out a belly wrap at the class while her partner smiles" style="object-position:50% 30%" loading="lazy">
@@ -1110,6 +1118,8 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
         <img src="assets/atmosfera-7.jpg" alt="A midwife showing a labour position on a birth ball" style="object-position:50% 50%" loading="lazy">
         <img src="assets/atmosfera-8.jpg" alt="A pregnant mother during the break with a plate and a cup of tea" style="object-position:50% 35%" loading="lazy">
       </div>
+      <button type="button" class="atmos-arrow" aria-label="Scroll photos">→</button>
+    </div>
       <div class="photo-credit">Photo: <a href="https://www.instagram.com/pav_m_photo/" target="_blank" rel="noopener">Pavlína M. Veselý</a></div>
     </div>
   </div>
@@ -1234,6 +1244,11 @@ if(kForm){
     });
   });
 }
+</script>
+<script>
+(function(){var g=document.querySelector('.atmos-grid'),a=document.querySelector('.atmos-arrow');if(!g||!a)return;
+a.addEventListener('click',function(){g.scrollBy({left:g.clientWidth*.7,behavior:'smooth'})});
+g.addEventListener('scroll',function(){a.classList.toggle('gone',g.scrollLeft>20)},{passive:true});})();
 </script>
 </body>
 </html>
