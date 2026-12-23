@@ -551,6 +551,16 @@ footer a{transition:.2s}footer a:hover{color:var(--sun2)}
 .atmos-arrow.gone{opacity:0;pointer-events:none;animation:none}}
 @keyframes atmosNudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
 @media(prefers-reduced-motion:reduce){.atmos-arrow{animation:none!important}}
+.atmos-grid img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(8,13,10,.97);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;display:block;touch-action:pan-y}
+.lb button{position:absolute;border:0;border-radius:50%;width:46px;height:46px;background:var(--sun);color:#1a1a10;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb .lb-x{top:14px;right:14px}
+.lb .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+.lb .lb-n{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--ink-soft);font-size:13px}
+@media(max-width:700px){.lb{padding:60px 8px}.lb .lb-prev,.lb .lb-next{width:38px;height:38px;top:auto;bottom:12px;transform:none}.lb .lb-prev{left:12px}.lb .lb-next{right:12px}}
 </style>
 </head>
 <body>
@@ -1249,6 +1259,22 @@ if(kForm){
 (function(){var g=document.querySelector('.atmos-grid'),a=document.querySelector('.atmos-arrow');if(!g||!a)return;
 a.addEventListener('click',function(){g.scrollBy({left:g.clientWidth*.7,behavior:'smooth'})});
 g.addEventListener('scroll',function(){a.classList.toggle('gone',g.scrollLeft>20)},{passive:true});})();
+</script>
+<script>
+(function(){var imgs=[].slice.call(document.querySelectorAll('.atmos-grid img'));if(!imgs.length)return;
+var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button type="button" class="lb-x" aria-label="Close">✕</button><button type="button" class="lb-prev" aria-label="Previous photo">←</button><img alt=""><button type="button" class="lb-next" aria-label="Next photo">→</button><div class="lb-n"></div>';
+document.body.appendChild(lb);var big=lb.querySelector('img'),n=lb.querySelector('.lb-n'),cur=0;
+function show(i){cur=(i+imgs.length)%imgs.length;big.src=imgs[cur].src;big.alt=imgs[cur].alt;n.textContent=(cur+1)+' / '+imgs.length}
+function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i)})});
+lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=function(){show(cur-1)};lb.querySelector('.lb-next').onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+(d<0?1:-1));x0=null},{passive:true});
+})();
 </script>
 </body>
 </html>
